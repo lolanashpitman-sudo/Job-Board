@@ -53,24 +53,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tip strong{font-family:var(--disp);font-weight:700;font-size:16px;line-height:1.2}
 .tip span{font-size:13.5px;color:var(--soft)}
 
-.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filterbox{display:flex;flex-direction:column;gap:12px;margin:4px 0 20px;padding:14px 0;border-top:2px solid rgba(31,26,22,.25);border-bottom:2px solid rgba(31,26,22,.25)}
+.frow{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px 12px}
+.frow>.lab{color:var(--ink);opacity:.75}
+@media (max-width:620px){.frow{grid-template-columns:1fr;gap:6px}.frow .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-26px;padding-right:26px}.frow .filters::-webkit-scrollbar{display:none}.frow .filters button{flex:none}}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button:disabled{opacity:.35;cursor:default}
 .btn,.filters button{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:7px 12px;border-radius:2px;cursor:pointer}
 .filters button:hover,.btn:hover{background:rgba(255,255,255,.2)}
 .filters button[aria-pressed="true"],.btn.solid{background:var(--ink);color:var(--terra-lt)}
 .filters .n{opacity:.6;margin-left:4px}
 .search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.search input[type=search]{font:inherit;font-size:14px;border:2px solid var(--ink);background:var(--paper);color:#1f1a16;padding:6px 10px;border-radius:2px;min-width:200px}
+.search input[type=search]{font:inherit;font-size:14px;border:2px solid var(--ink);background:var(--paper);color:#1f1a16;padding:6px 10px;border-radius:2px;flex:1 1 200px;min-width:0;max-width:340px}
+.job .meta{font-size:12.5px;color:rgba(31,26,22,.68);margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 6px}
+.job .meta span{background:var(--sand);padding:1px 7px;border-radius:2px;white-space:nowrap}
+.job .meta .k-intern{background:#d7eef6} .job .meta .k-program{background:#fbe6a6} .job .meta .k-parttime{background:#f6d3cf}
 .check{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:500;cursor:pointer}
 .check input{accent-color:var(--ink);width:16px;height:16px}
 
-.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
 @media (max-width:400px){.jobs{grid-template-columns:1fr}}
 .job{background:var(--paper);color:#1f1a16;padding:16px;border-radius:2px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 16px -12px rgba(0,0,0,.55)}
 .job.is-closed{opacity:.7}
-.job .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.job .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .job .co{color:var(--terra-dk)}
-.job h4{font-family:var(--disp);font-weight:700;font-size:18px;line-height:1.15;margin:3px 0 0;text-wrap:balance}
+.job h4{font-family:var(--disp);font-weight:700;font-size:18px;line-height:1.15;margin:0;text-wrap:pretty}
 .pill{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:9.5px;white-space:nowrap;padding:4px 8px;border-radius:2px}
 .pill.open{background:var(--lagoon);color:var(--paper)}
 .pill.soon{background:var(--sunflower);color:var(--ink)}
@@ -82,14 +89,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .why{font-size:14px;margin:0;line-height:1.45}
 .why b{font-weight:700;color:var(--terra-dk)}
 .mine{display:flex;flex-direction:column;gap:6px;border-top:1.5px dashed var(--line);padding-top:8px;margin-top:auto}
-.mine .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.mine .row{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .mine select{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:10.5px;border:1.5px solid var(--ink);background:var(--paper);color:#1f1a16;padding:4px 6px;border-radius:2px;cursor:pointer}
 .mine select[data-v="applied"]{background:var(--lagoon);color:var(--paper);border-color:var(--lagoon)}
 .mine select[data-v="interview"]{background:var(--sunflower)}
 .mine select[data-v="offer"]{background:var(--coral);color:var(--paper);border-color:var(--coral)}
 .mine select[data-v="saved"]{background:var(--sand)}
 .mine textarea{font:inherit;font-size:13.5px;border:1.5px solid var(--line);background:#fff;color:#1f1a16;border-radius:2px;padding:6px 8px;resize:vertical;min-height:52px}
-.links{display:flex;gap:14px;align-items:center}
+.links{display:flex;gap:14px;align-items:center;white-space:nowrap}
 .go{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:1px;background:none;border-top:0;border-left:0;border-right:0;color:inherit;cursor:pointer}
 a.go:hover,button.go:hover{color:var(--coral)}
 .go.quiet{border-bottom-color:var(--line)}
@@ -114,7 +121,7 @@ form.add .actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-en
 footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--pages)}
 </style>
 
-<!-- DATA: edit only this JSON to update roles. Shape: {f, co, title, status: open|soon|closed, statusText, why (may use <b>), url|null} -->
+<!-- DATA: edit only this JSON to update roles. Shape: {kind: fulltime|program|intern|parttime, area: events|pr|influencer|brand|strategy|tech|media, co, title, tier: 1-3, status: open|soon|check|closed, statusText, why (may use <b>), url|null} -->
 <script id="board-data" type="application/json">
 {
  "updated": "2026-12-03",
@@ -122,37 +129,37 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
  "tips": [
   {"lab": "Focus", "head": "Tier 1 first", "text": "Follow up on the six T1 roles before anything else."},
   {"lab": "Your story", "head": "Events · creators · tools you build", "text": "Favor roles that use at least two of the three."},
-  {"lab": "Your edge", "head": "3.78 GPA, 4 NYC internships", "text": "That clears every 3.5 cutoff."},
+  {"lab": "Your edge", "head": "4 internships, real numbers", "text": "Lead with 4M+ impressions and a $21 CPA."},
   {"lab": "Tip", "head": "First rounds are virtual", "text": "Save NYC trips for final rounds."}
  ],
  "jobs": [
-  {"f": "influencer", "co": "tarte cosmetics", "title": "Influencer Marketing Coordinator", "status": "closed", "statusText": "Closed Dec 3", "why": "TikTok, IG and LTK creators. Lead with your <b>4M+ impressions at 28 ROW</b>.", "url": "https://apply.workable.com/tarte-inc/jobs/view/CEC6BB5510"},
-  {"f": "influencer", "co": "J.Crew", "title": "Influencer Marketing Associate", "status": "closed", "statusText": "Closed Dec 3", "why": "Runs ShopMy and LTK programs. Your <b>Creator IQ tracking</b> is the overlap.", "url": "https://www.glassdoor.com/job-listing/influencer-marketing-associate-j-crew-JV_IC1132348_KO0,30_KE31,37.htm?jl=1010183159769"},
-  {"f": "influencer", "co": "28 ROW", "title": "Campaign Coordinator (return)", "status": "open", "statusText": "Reach out", "why": "You know the team. Email your old manager before 2027 headcount fills.", "url": null, "contact": true},
-  {"f": "pr", "co": "SHADOW", "title": "Account Coordinator, Beauty", "status": "closed", "statusText": "Closed Dec 3", "why": "True entry-level beauty PR. Point to <b>L'Oréal at CMM</b>.", "url": "https://www.weareshadow.com/careers?gh_jid=4238689006"},
-  {"f": "pr", "co": "Edelman", "title": "Assistant Account Executive, Brand", "status": "closed", "statusText": "Closed Dec 3", "why": "Your <b>7-account CMM summer</b> is the job.", "url": "https://builtinnyc.com/job/assistant-account-executive-brand/4561442"},
-  {"f": "pr", "co": "Farmacy Beauty", "title": "Coordinator, PR & Influencer", "status": "closed", "statusText": "Closed Dec 3", "why": "Events, mailers, creator partnerships. Fits <b>28 ROW influencer work</b>.", "url": "https://www.netinfluencer.com/jobs/coordinator-pr-influencer-at-farmacy-beauty/"},
-  {"f": "experiential", "co": "Dorsia", "title": "Event Coordinator", "tier": 1, "status": "open", "statusText": "$90–110K · in office", "why": "Restaurants and events. Mirrors <b>Pizza Sessions, Crawfest and Blackbird</b>.", "url": "https://job-boards.greenhouse.io/dorsia/jobs/5022874007"},
-  {"f": "experiential", "co": "Google Cloud", "title": "Global Experiences & Marketing Ops (Developer Events)", "tier": 1, "status": "check", "statusText": "Check posting", "why": "Events plus tech. Use your <b>vendor, budget and production</b> experience.", "url": null},
-  {"f": "program", "co": "JPMorganChase", "title": "Marketing Leadership Development Program", "tier": 1, "status": "check", "statusText": "Listed deadline Oct 31", "why": "Structured NYC rotations built for <b>marketing majors</b>.", "url": null},
-  {"f": "other", "co": "DoorDash", "title": "Associate, Emerging Retail Partnerships", "tier": 1, "status": "open", "statusText": "$79–116K · NYC", "why": "Restaurant and retail partnerships fit your <b>Blackbird</b> work.", "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8262870"},
-  {"f": "media", "co": "Forbes", "title": "Coordinator, Audience & Community Marketing", "tier": 1, "status": "check", "statusText": "Check posting", "why": "Community marketing, like your <b>Crawfest</b> work.", "url": null},
-  {"f": "program", "co": "Google", "title": "Associate Product Marketing Manager (APMM) 2027", "tier": 2, "status": "soon", "statusText": "Closes Dec 4", "why": "Strong long shot. Apply, but don't count on it.", "url": "https://www.google.com/about/careers/applications/jobs/results/111418132802740934"},
-  {"f": "intern", "co": "Beli", "title": "Strategy & Operations Intern", "tier": 2, "status": "open", "statusText": "Summer 2027 · NYC", "why": "A favorite brand. Confirm it fits a <b>May 2027 graduation</b>.", "url": "https://beli.breezy.hr/p/db2b39aebadf-strategy-operations-intern-summer-2027"},
-  {"f": "other", "co": "Beli", "title": "Resume drop", "tier": 2, "status": "open", "statusText": "Open · rolling", "why": "Better path to a full-time role. Keep your intro warm.", "url": "https://beli.breezy.hr/p/0cfda3cace4e-resume-drop-for-future-roles"},
-  {"f": "experiential", "co": "Jack Morton", "title": "Production Coordinator", "tier": 2, "status": "check", "statusText": "Boston · agency", "why": "Strong events agency, but Boston and agency hours.", "url": null},
-  {"f": "program", "co": "Macy's", "title": "Executive Development Program", "tier": 2, "status": "check", "statusText": "NYC · check posting", "why": "Solid program if you're open to <b>retail merchandising</b>.", "url": null},
-  {"f": "program", "co": "UTA", "title": "Agent Training Program", "tier": 2, "status": "check", "statusText": "Very competitive", "why": "Apply only if you'd really want agency life.", "url": null},
-  {"f": "other", "co": "Union Square Hospitality Group", "title": "Executive Assistant", "tier": 2, "status": "check", "statusText": "NYC · check posting", "why": "A foot in the door at NYC <b>hospitality</b>.", "url": null},
-  {"f": "intern", "co": "Apple", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
-  {"f": "intern", "co": "Victoria's Secret", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
-  {"f": "intern", "co": "Coca-Cola UNITED", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
-  {"f": "intern", "co": "Epic Games", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
-  {"f": "media", "co": "The Atlantic", "title": "Manager, Consumer Strategy & Growth", "tier": 3, "status": "check", "statusText": "Manager level", "why": "A stretch for a new grad.", "url": null},
-  {"f": "experiential", "co": "Supergoop!", "title": "Manager, Experiential & Community Activation", "tier": 3, "status": "open", "statusText": "$90–100K · hybrid", "why": "Manager level, but live. Lead with <b>Pizza Sessions and Crawfest</b>.", "url": "https://job-boards.greenhouse.io/supergoop/jobs/4727037005"},
-  {"f": "other", "co": "DoorDash", "title": "New Grad Product Designer", "tier": 3, "status": "check", "statusText": "Deprioritize", "why": "Wants a design degree and AI case study.", "url": null},
-  {"f": "intern", "co": "DoorDash", "title": "Product Design Intern", "tier": 3, "status": "open", "statusText": "Summer 2027 · NYC", "why": "Wants a design degree and AI case study.", "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8176863"},
-  {"f": "other", "co": "Prokeep", "title": "Direct Mail Marketing Coordinator", "tier": 3, "status": "check", "statusText": "New Orleans · part-time", "why": "Spring income, not a career step.", "url": null}
+  {"kind": "fulltime", "area": "influencer", "co": "tarte cosmetics", "title": "Influencer Marketing Coordinator", "status": "closed", "statusText": "Closed Dec 3", "why": "TikTok, IG and LTK creators. Lead with your <b>4M+ impressions at 28 ROW</b>.", "url": "https://apply.workable.com/tarte-inc/jobs/view/CEC6BB5510"},
+  {"kind": "fulltime", "area": "influencer", "co": "J.Crew", "title": "Influencer Marketing Associate", "status": "closed", "statusText": "Closed Dec 3", "why": "Runs ShopMy and LTK programs. Your <b>Creator IQ tracking</b> is the overlap.", "url": "https://www.glassdoor.com/job-listing/influencer-marketing-associate-j-crew-JV_IC1132348_KO0,30_KE31,37.htm?jl=1010183159769"},
+  {"kind": "fulltime", "area": "influencer", "co": "28 ROW", "title": "Campaign Coordinator (return)", "status": "open", "statusText": "Reach out", "why": "You know the team. Email your old manager before 2027 headcount fills.", "url": null, "contact": true},
+  {"kind": "fulltime", "area": "pr", "co": "SHADOW", "title": "Account Coordinator, Beauty", "status": "closed", "statusText": "Closed Dec 3", "why": "True entry-level beauty PR. Point to <b>L'Oréal at CMM</b>.", "url": "https://www.weareshadow.com/careers?gh_jid=4238689006"},
+  {"kind": "fulltime", "area": "pr", "co": "Edelman", "title": "Assistant Account Executive, Brand", "status": "closed", "statusText": "Closed Dec 3", "why": "Your <b>7-account CMM summer</b> is the job.", "url": "https://builtinnyc.com/job/assistant-account-executive-brand/4561442"},
+  {"kind": "fulltime", "area": "pr", "co": "Farmacy Beauty", "title": "Coordinator, PR & Influencer", "status": "closed", "statusText": "Closed Dec 3", "why": "Events, mailers, creator partnerships. Fits <b>28 ROW influencer work</b>.", "url": "https://www.netinfluencer.com/jobs/coordinator-pr-influencer-at-farmacy-beauty/"},
+  {"kind": "fulltime", "area": "events", "co": "Dorsia", "title": "Event Coordinator", "tier": 1, "status": "open", "statusText": "$90–110K · in office", "why": "Restaurants and events. Mirrors <b>Pizza Sessions, Crawfest and Blackbird</b>.", "url": "https://job-boards.greenhouse.io/dorsia/jobs/5022874007"},
+  {"kind": "fulltime", "area": "events", "co": "Google Cloud", "title": "Global Experiences & Marketing Ops (Developer Events)", "tier": 1, "status": "check", "statusText": "Check posting", "why": "Events plus tech. Use your <b>vendor, budget and production</b> experience.", "url": null},
+  {"kind": "program", "area": "brand", "co": "JPMorganChase", "title": "Marketing Leadership Development Program", "tier": 1, "status": "check", "statusText": "Listed deadline Oct 31", "why": "Structured NYC rotations built for <b>marketing majors</b>.", "url": null},
+  {"kind": "fulltime", "area": "strategy", "co": "DoorDash", "title": "Associate, Emerging Retail Partnerships", "tier": 1, "status": "open", "statusText": "$79–116K · NYC", "why": "Restaurant and retail partnerships fit your <b>Blackbird</b> work.", "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8262870"},
+  {"kind": "fulltime", "area": "media", "co": "Forbes", "title": "Coordinator, Audience & Community Marketing", "tier": 1, "status": "check", "statusText": "Check posting", "why": "Community marketing, like your <b>Crawfest</b> work.", "url": null},
+  {"kind": "program", "area": "tech", "co": "Google", "title": "Associate Product Marketing Manager (APMM) 2027", "tier": 2, "status": "soon", "statusText": "Closes Dec 4", "why": "Strong long shot. Apply, but don't count on it.", "url": "https://www.google.com/about/careers/applications/jobs/results/111418132802740934"},
+  {"kind": "intern", "area": "strategy", "co": "Beli", "title": "Strategy & Operations Intern", "tier": 2, "status": "open", "statusText": "Summer 2027 · NYC", "why": "A favorite brand. Confirm it fits a <b>May 2027 graduation</b>.", "url": "https://beli.breezy.hr/p/db2b39aebadf-strategy-operations-intern-summer-2027"},
+  {"kind": "fulltime", "area": "strategy", "co": "Beli", "title": "Resume drop", "tier": 2, "status": "open", "statusText": "Open · rolling", "why": "Better path to a full-time role. Keep your intro warm.", "url": "https://beli.breezy.hr/p/0cfda3cace4e-resume-drop-for-future-roles"},
+  {"kind": "fulltime", "area": "events", "co": "Jack Morton", "title": "Production Coordinator", "tier": 2, "status": "check", "statusText": "Boston · agency", "why": "Strong events agency, but Boston and agency hours.", "url": null},
+  {"kind": "program", "area": "brand", "co": "Macy's", "title": "Executive Development Program", "tier": 2, "status": "check", "statusText": "NYC · check posting", "why": "Solid program if you're open to <b>retail merchandising</b>.", "url": null},
+  {"kind": "program", "area": "media", "co": "UTA", "title": "Agent Training Program", "tier": 2, "status": "check", "statusText": "Very competitive", "why": "Apply only if you'd really want agency life.", "url": null},
+  {"kind": "fulltime", "area": "events", "co": "Union Square Hospitality Group", "title": "Executive Assistant", "tier": 2, "status": "check", "statusText": "NYC · check posting", "why": "A foot in the door at NYC <b>hospitality</b>.", "url": null},
+  {"kind": "intern", "area": "tech", "co": "Apple", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
+  {"kind": "intern", "area": "brand", "co": "Victoria's Secret", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
+  {"kind": "intern", "area": "brand", "co": "Coca-Cola UNITED", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
+  {"kind": "intern", "area": "tech", "co": "Epic Games", "title": "Internship", "tier": 3, "status": "check", "statusText": "Check eligibility", "why": "May require enrollment after summer 2027. Confirm the rules.", "url": null},
+  {"kind": "fulltime", "area": "media", "co": "The Atlantic", "title": "Manager, Consumer Strategy & Growth", "tier": 3, "status": "check", "statusText": "Manager level", "why": "A stretch for a new grad.", "url": null},
+  {"kind": "fulltime", "area": "events", "co": "Supergoop!", "title": "Manager, Experiential & Community Activation", "tier": 3, "status": "open", "statusText": "$90–100K · hybrid", "why": "Manager level, but live. Lead with <b>Pizza Sessions and Crawfest</b>.", "url": "https://job-boards.greenhouse.io/supergoop/jobs/4727037005"},
+  {"kind": "fulltime", "area": "tech", "co": "DoorDash", "title": "New Grad Product Designer", "tier": 3, "status": "check", "statusText": "Deprioritize", "why": "Wants a design degree and AI case study.", "url": null},
+  {"kind": "intern", "area": "tech", "co": "DoorDash", "title": "Product Design Intern", "tier": 3, "status": "open", "statusText": "Summer 2027 · NYC", "why": "Wants a design degree and AI case study.", "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8176863"},
+  {"kind": "parttime", "area": "brand", "co": "Prokeep", "title": "Direct Mail Marketing Coordinator", "tier": 3, "status": "check", "statusText": "New Orleans · part-time", "why": "Spring income, not a career step.", "url": null}
  ]
 }
 </script>
@@ -170,14 +177,15 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
     </div>
     <div class="tips" id="tips"></div>
 
-    <div class="toolbar">
-      <div class="filters" role="group" aria-label="Filter by category" id="filters"></div>
-      <div class="search">
+    <div class="filterbox">
+      <div class="frow"><span class="lab">Type</span><div class="filters" role="group" aria-label="Filter by job type" id="kindFilters"></div></div>
+      <div class="frow"><span class="lab">Area</span><div class="filters" role="group" aria-label="Filter by opportunity area" id="areaFilters"></div></div>
+      <div class="frow"><span class="lab">Find</span><div class="search">
         <input type="search" id="q" placeholder="Search company or role" aria-label="Search company or role">
         <select id="tierSel" aria-label="Filter by priority"><option value="all">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
         <label class="check"><input type="checkbox" id="hideClosed"> Hide closed</label>
         <label class="check"><input type="checkbox" id="onlyMine"> Only tracked</label>
-      </div>
+      </div></div>
     </div>
     <div class="jobs" id="jobgrid"></div>
   </section>
@@ -191,10 +199,14 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
     <form class="add" id="addForm" hidden>
       <label><span class="lab">Company</span><input name="co" required></label>
       <label><span class="lab">Role</span><input name="title" required></label>
-      <label><span class="lab">Category</span>
-        <select name="f">
-          <option value="program">Program</option><option value="pr">PR</option><option value="influencer">Influencer</option>
-          <option value="experiential">Experiential</option><option value="media">Media</option><option value="intern">Internship</option><option value="other">Other</option>
+      <label><span class="lab">Type</span>
+        <select name="kind">
+          <option value="fulltime">Full-time</option><option value="program">Program</option><option value="intern">Internship</option><option value="parttime">Part-time</option>
+        </select></label>
+      <label><span class="lab">Area</span>
+        <select name="area">
+          <option value="events">Events & Hospitality</option><option value="pr">PR & Comms</option><option value="influencer">Influencer & Social</option>
+          <option value="brand">Brand & Marketing</option><option value="strategy">Strategy & Partnerships</option><option value="tech">Tech & Product</option><option value="media">Media & Entertainment</option>
         </select></label>
       <label><span class="lab">Priority</span><select name="tier"><option value="">No tier</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select></label>
       <label><span class="lab">Pay · work mode</span><input name="statusText" placeholder="e.g. $65K · hybrid"></label>
@@ -212,7 +224,16 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
 const D = JSON.parse(document.getElementById("board-data").textContent);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : null;
-const CATS = [["all","All"],["program","Programs"],["pr","PR"],["influencer","Influencer"],["experiential","Experiential"],["media","Media"],["intern","Internships"],["other","Other"]];
+const KINDS = [["all","All"],["fulltime","Full-time"],["program","Programs"],["intern","Internships"],["parttime","Part-time"]];
+const AREAS = [["all","All areas"],["events","Events & Hospitality"],["pr","PR & Comms"],["influencer","Influencer & Social"],["brand","Brand & Marketing"],["strategy","Strategy & Partnerships"],["tech","Tech & Product"],["media","Media & Entertainment"]];
+const KIND_LABEL = Object.fromEntries(KINDS), AREA_LABEL = Object.fromEntries(AREAS);
+const KIND_TAG = {fulltime:"Full-time", program:"Program", intern:"Internship", parttime:"Part-time"};
+/* older roles (and ones added in the browser before this update) used a single "f" category */
+const LEGACY_AREA = {experiential:"events", pr:"pr", influencer:"influencer", media:"media", program:"brand", intern:"brand", other:"strategy"};
+const norm = j => Object.assign({}, j, {
+  kind: j.kind || (j.f==="intern" ? "intern" : j.f==="program" ? "program" : "fulltime"),
+  area: j.area || LEGACY_AREA[j.f] || "brand"
+});
 const STAGES = [["","Not tracked"],["saved","Saved"],["applied","Applied"],["interview","Interviewing"],["offer","Offer"],["passed","Passed"]];
 
 /* local storage helpers */
@@ -222,10 +243,12 @@ const store = {
 };
 let track = store.get("track", {});   // id -> {stage, note}
 let custom = store.get("custom", []); // user-added roles
-const state = Object.assign({filter:"all", tier:"all", q:"", hideClosed:false, onlyMine:false}, store.get("view", {}));
+const state = Object.assign({kind:"all", area:"all", tier:"all", q:"", hideClosed:false, onlyMine:false}, store.get("view", {}));
 
 const idOf = j => j.id || (j.co + "|" + j.title).toLowerCase();
-const allJobs = () => [...D.jobs, ...custom];
+const allJobs = () => [...D.jobs, ...custom].map(norm);
+if (!KIND_LABEL[state.kind]) state.kind = "all";
+if (!AREA_LABEL[state.area]) state.area = "all";
 
 /* header */
 const d = new Date(D.updated + "T12:00:00");
@@ -234,17 +257,22 @@ if (D.cover) document.getElementById("cover").innerHTML = `<img src="${esc(D.cov
 document.getElementById("tips").innerHTML = (D.tips||[]).map(t => `<div class="tip"><span class="lab">${esc(t.lab)}</span><strong>${esc(t.head)}</strong><span>${esc(t.text)}</span></div>`).join("");
 
 /* filters */
-const filtersEl = document.getElementById("filters");
+const kindEl = document.getElementById("kindFilters"), areaEl = document.getElementById("areaFilters");
+const btn = (k, l, n, on) => `<button type="button" data-v="${k}" aria-pressed="${on}"${!n && !on ? " disabled" : ""}>${l}<span class="n">${n}</span></button>`;
 function renderFilters(){
   const jobs = allJobs();
-  filtersEl.innerHTML = CATS.map(([k,l]) => {
-    const n = k==="all" ? jobs.length : jobs.filter(j => j.f===k).length;
-    return `<button type="button" data-f="${k}" aria-pressed="${state.filter===k}">${l}<span class="n">${n}</span></button>`;
-  }).join("");
+  /* area counts follow the chosen type, so empty combinations are greyed out */
+  const inKind = jobs.filter(j => state.kind==="all" || j.kind===state.kind);
+  kindEl.innerHTML = KINDS.map(([k,l]) => btn(k, l, k==="all" ? jobs.length : jobs.filter(j => j.kind===k).length, state.kind===k)).join("");
+  areaEl.innerHTML = AREAS.map(([k,l]) => btn(k, l, k==="all" ? inKind.length : inKind.filter(j => j.area===k).length, state.area===k)).join("");
 }
-filtersEl.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.filter = b.dataset.f; save(); renderFilters(); render();
+kindEl.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  state.kind = b.dataset.v; save(); renderFilters(); render();
+});
+areaEl.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  state.area = b.dataset.v; save(); renderFilters(); render();
 });
 
 const tierSel = document.getElementById("tierSel");
@@ -263,7 +291,8 @@ const statusRank = {open:0, soon:1, check:1, closed:2};
 function render(){
   const needle = state.q.trim().toLowerCase();
   const list = allJobs()
-    .filter(j => state.filter==="all" || j.f===state.filter)
+    .filter(j => state.kind==="all" || j.kind===state.kind)
+    .filter(j => state.area==="all" || j.area===state.area)
     .filter(j => state.tier==="all" || String(j.tier)===state.tier)
     .filter(j => !state.hideClosed || j.status!=="closed")
     .filter(j => !state.onlyMine || (track[idOf(j)]||{}).stage)
@@ -274,8 +303,12 @@ function render(){
     const id = idOf(j), t = track[id] || {}, url = safeUrl(j.url);
     return `<article class="job${j.status==="closed"?" is-closed":""}" data-id="${esc(id)}">
       <div class="top">
-        <div><div class="co lab">${esc(j.co)}</div><h4>${esc(j.title)}${j.tier ? `<span class="tier t${esc(j.tier)}" title="Priority tier ${esc(j.tier)}">T${esc(j.tier)}</span>` : ""}</h4></div>
+        <div class="co lab">${esc(j.co)}</div>
         <span class="pill ${esc(j.status||"open")}">${esc(j.statusText || "Open")}</span>
+      </div>
+      <div>
+        <h4>${esc(j.title)}${j.tier ? `<span class="tier t${esc(j.tier)}" title="Priority tier ${esc(j.tier)}">T${esc(j.tier)}</span>` : ""}</h4>
+        <div class="meta"><span class="k-${esc(j.kind)}">${esc(KIND_TAG[j.kind] || "")}</span><span>${esc(AREA_LABEL[j.area] || "")}</span></div>
       </div>
       ${j.why ? `<p class="why">${j.custom ? esc(j.why) : j.why}</p>` : ""}
       <div class="mine">
@@ -340,12 +373,12 @@ document.getElementById("addCancel").addEventListener("click", () => { form.rese
 form.addEventListener("submit", e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
-  const job = {id: "c" + Date.now(), custom: true, f: f.f, tier: f.tier ? Number(f.tier) : undefined, co: f.co.trim(), title: f.title.trim(), status: "open",
+  const job = {id: "c" + Date.now(), custom: true, kind: f.kind, area: f.area, tier: f.tier ? Number(f.tier) : undefined, co: f.co.trim(), title: f.title.trim(), status: "open",
     statusText: f.statusText.trim() || "Added by you", why: f.why.trim(), url: safeUrl(f.url.trim())};
   custom.push(job); store.set("custom", custom);
   setTrack(job.id, {stage: "saved"});
   form.reset(); showForm(false);
-  state.filter = "all"; save(); renderFilters(); render();
+  state.kind = "all"; state.area = "all"; save(); renderFilters(); render();
   document.getElementById("jobs").scrollIntoView({behavior: "smooth"});
 });
 
