@@ -75,6 +75,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:400px){.jobs{grid-template-columns:1fr}}
 .job{background:var(--paper);color:#1f1a16;padding:16px;border-radius:2px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 16px -12px rgba(0,0,0,.55)}
 .job.is-closed{opacity:.7}
+.job.is-new{box-shadow:0 0 0 2px var(--coral),0 8px 16px -12px rgba(0,0,0,.55)}
+.newtag{display:inline-block;background:var(--coral);color:var(--paper);font-family:var(--disp);font-weight:900;font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:2px;margin-right:6px;vertical-align:1px}
 .job .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .job .co{color:var(--terra-dk)}
 .job h4{font-family:var(--disp);font-weight:700;font-size:18px;line-height:1.15;margin:0;text-wrap:pretty}
@@ -83,7 +85,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .pill.soon{background:var(--sunflower);color:var(--ink)}
 .pill.check{background:var(--paper);color:#1f1a16;border:1.5px dashed #1f1a16}
 .tier{font-family:var(--disp);font-weight:900;font-size:10px;letter-spacing:.06em;padding:2px 6px;border-radius:2px;margin-left:6px;vertical-align:2px}
-.tier.t1{background:var(--coral);color:var(--paper)} .tier.t2{background:var(--sunflower);color:#1f1a16} .tier.t3{background:var(--sand);color:rgba(31,26,22,.72)}
+.tier.tier-1{background:var(--coral);color:var(--paper)} .tier.tier-2{background:var(--sunflower);color:#1f1a16} .tier.tier-3{background:var(--sand);color:rgba(31,26,22,.72)}
 .search select{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:11px;border:2px solid var(--ink);background:var(--paper);color:#1f1a16;padding:6px 8px;border-radius:2px}
 .pill.closed{background:var(--sand);color:rgba(31,26,22,.72);text-decoration:line-through}
 .why{font-size:14px;margin:0;line-height:1.45}
@@ -140,6 +142,8 @@ form.add .actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-en
 .adv:hover{background:var(--terra-dk);border-color:var(--terra-dk)}
 .adv.ghost{background:transparent;color:#1f1a16}
 .adv.ghost:hover{background:var(--sand)}
+.pipe-head .pipe-sum{flex:1 1 auto}
+.btn.fold{padding:5px 10px;font-size:10.5px}
 .passed{margin-top:14px}
 .passed summary{cursor:pointer;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding:6px 0}
 .passed .jobs{margin-top:8px}
@@ -151,7 +155,7 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
 <!-- DATA: edit only this JSON to update roles. Shape: {kind: fulltime|program|intern|parttime, area: events|pr|influencer|brand|strategy|tech|media, co, title, tier: 1-3, status: open|soon|check|closed, statusText, why (may use <b>), url|null} -->
 <script id="board-data" type="application/json">
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "cover": {"src": "pins/career.jpg", "credit": "WORK Work Angelica", "url": "https://www.pinterest.com/lolanashpitman/work-work-angelica/"},
  "tips": [
   {"lab": "Focus", "head": "Tier 1 first", "text": "Follow up on the six T1 roles before anything else."},
@@ -171,7 +175,7 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
   {"kind": "program", "area": "brand", "co": "JPMorganChase", "title": "Marketing Leadership Development Program", "tier": 1, "status": "check", "statusText": "Deadline Oct 31 passed", "why": "Structured NYC rotations built for <b>marketing majors</b>.", "url": null},
   {"kind": "fulltime", "area": "strategy", "co": "DoorDash", "title": "Associate, Emerging Retail Partnerships", "tier": 1, "status": "open", "statusText": "$79–116K · NYC", "why": "Restaurant and retail partnerships fit your <b>Blackbird</b> work.", "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8262870"},
   {"kind": "fulltime", "area": "media", "co": "Forbes", "title": "Coordinator, Audience & Community Marketing", "tier": 1, "status": "check", "statusText": "Check posting", "why": "Community marketing, like your <b>Crawfest</b> work.", "url": null},
-  {"kind": "program", "area": "tech", "co": "Google", "title": "Associate Product Marketing Manager (APMM) 2027", "tier": 2, "status": "soon", "statusText": "Closes Dec 4", "why": "Strong long shot. Apply, but don't count on it.", "url": "https://www.google.com/about/careers/applications/jobs/results/111418132802740934"},
+  {"kind": "program", "area": "tech", "co": "Google", "title": "Associate Product Marketing Manager (APMM) 2027", "tier": 2, "status": "closed", "statusText": "Closed Dec 4", "why": "Strong long shot. Apply, but don't count on it.", "url": "https://www.google.com/about/careers/applications/jobs/results/111418132802740934"},
   {"kind": "intern", "area": "strategy", "co": "Beli", "title": "Strategy & Operations Intern", "tier": 2, "status": "open", "statusText": "Summer 2027 · NYC", "why": "A favorite brand. Confirm it fits a <b>May 2027 graduation</b>.", "url": "https://beli.breezy.hr/p/db2b39aebadf-strategy-operations-intern-summer-2027"},
   {"kind": "fulltime", "area": "strategy", "co": "Beli", "title": "Resume drop", "tier": 2, "status": "open", "statusText": "Open · rolling", "why": "Better path to a full-time role. Keep your intro warm.", "url": "https://beli.breezy.hr/p/0cfda3cace4e-resume-drop-for-future-roles"},
   {"kind": "fulltime", "area": "events", "co": "Jack Morton", "title": "Production Coordinator", "tier": 2, "status": "check", "statusText": "Boston · agency", "why": "Strong events agency, but Boston and agency hours.", "url": null},
@@ -207,9 +211,13 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
     <div class="pipe-head">
       <h2 class="t1">Your pipeline</h2>
       <span class="pipe-sum" id="pipeSum"></span>
+      <button type="button" class="btn fold" id="pipeFold" aria-controls="pipeBody" aria-expanded="true">Hide ▴</button>
     </div>
-    <div class="board" id="board"></div>
-    <details class="passed" id="passedBox" hidden><summary id="passedSum">Passed</summary><div class="jobs" id="passedGrid"></div></details>
+    <div id="pipeBody">
+      <div class="board" id="board"></div>
+      <details class="passed" id="norespBox" hidden><summary id="norespSum">No response</summary><p class="note">Moved here after 30 days in Applied with no update. Pick a stage to bring one back.</p><div class="jobs" id="norespGrid"></div></details>
+      <details class="passed" id="passedBox" hidden><summary id="passedSum">Passed</summary><div class="jobs" id="passedGrid"></div></details>
+    </div>
   </section>
 
   <section id="jobs" class="book tracker tilt-l">
@@ -242,6 +250,7 @@ footer{text-align:center;font-family:var(--serif);font-style:italic;font-size:16
       <div class="frow"><span class="lab">Find</span><div class="search">
         <input type="search" id="q" placeholder="Search company or role" aria-label="Search company or role">
         <select id="tierSel" aria-label="Filter by priority"><option value="all">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+        <label class="check"><input type="checkbox" id="onlyNew"> Only new</label>
         <label class="check"><input type="checkbox" id="hideClosed"> Hide closed</label>
       </div></div>
     </div>
@@ -267,12 +276,17 @@ const norm = j => Object.assign({}, j, {
   kind: j.kind || (j.f==="intern" ? "intern" : j.f==="program" ? "program" : "fulltime"),
   area: j.area || LEGACY_AREA[j.f] || "brand"
 });
-const STAGES = [["","Not tracked"],["saved","Saved"],["applied","Applied"],["interview","Interviewing"],["offer","Offer"],["passed","Passed"]];
+const STAGES = [["","Not tracked"],["saved","Saved"],["applied","Applied"],["interview","Interviewing"],["offer","Offer"],["noresp","No response"],["passed","Passed"]];
 const STAGE_LABEL = Object.fromEntries(STAGES);
 const COLUMNS = ["saved","applied","interview","offer"];
 const NEXT = {saved:["applied","Mark applied"], applied:["interview","Got interview"], interview:["offer","Got offer"]};
 const SENT = ["applied","interview","offer"];   // stages that mean an application went out
 const FOLLOW_UP_DAYS = 7;
+const STALE_DAYS = 30;   // no update in Applied for this long → "No response"
+/* last time anything happened on an application: applied, followed up, or moved into its stage */
+const lastTouch = t => [t.appliedAt, t.followedUp, t.stageAt].filter(Boolean).sort().pop();
+const followUpDue = t => t.stage==="applied" && t.appliedAt && daysSince(t.followedUp || t.appliedAt) >= FOLLOW_UP_DAYS;
+const NEW_DAYS = 3;   // a role the daily check added shows "New" for this many days
 
 /* dates (local time, stored as YYYY-MM-DD) */
 const todayISO = () => { const n = new Date(); return new Date(n - n.getTimezoneOffset()*60000).toISOString().slice(0,10); };
@@ -286,7 +300,7 @@ const store = {
 };
 let track = store.get("track", {});   // id -> {stage, note, appliedAt, followedUp, snap}
 let custom = store.get("custom", []); // user-added roles
-const state = Object.assign({kind:"all", area:"all", tier:"all", q:"", hideClosed:false}, store.get("view", {}));
+const state = Object.assign({kind:"all", area:"all", tier:"all", q:"", hideClosed:false, onlyNew:false, pipeOpen:true}, store.get("view", {}));
 delete state.onlyMine;
 const save = () => store.set("view", state);
 
@@ -294,6 +308,7 @@ const idOf = j => j.id || (j.co + "|" + j.title).toLowerCase();
 const allJobs = () => [...D.jobs, ...custom].map(norm);
 if (!KIND_LABEL[state.kind]) state.kind = "all";
 if (!AREA_LABEL[state.area]) state.area = "all";
+const isNew = j => !!j.added && /^\d{4}-\d{2}-\d{2}$/.test(j.added) && daysSince(j.added) <= NEW_DAYS;
 const stageOf = j => (track[idOf(j)] || {}).stage || "";
 
 /* a tracked role keeps a copy of its card, so it stays in your pipeline even after the daily check drops it */
@@ -325,13 +340,13 @@ function card(j, mini){
   }
   const quick = mini ? (NEXT[stage] ? `<button type="button" class="adv" data-act="move" data-to="${NEXT[stage][0]}">${NEXT[stage][1]}</button>` : "")
     : `<button type="button" class="adv ghost" data-act="move" data-to="saved">Save</button>`;
-  return `<article class="job${mini ? " mini" : ""}${j.status==="closed"?" is-closed":""}" data-id="${esc(id)}">
+  return `<article class="job${mini ? " mini" : ""}${isNew(j) && !mini ? " is-new" : ""}${j.status==="closed"?" is-closed":""}" data-id="${esc(id)}">
     <div class="top">
-      <div class="co lab">${esc(j.co)}</div>
+      <div class="co lab">${isNew(j) ? `<span class="newtag">New</span>` : ""}${esc(j.co)}</div>
       <span class="pill ${esc(j.status||"open")}">${esc(j.statusText || "Open")}</span>
     </div>
     <div>
-      <h4>${esc(j.title)}${j.tier ? `<span class="tier t${esc(j.tier)}" title="Priority tier ${esc(j.tier)}">T${esc(j.tier)}</span>` : ""}</h4>
+      <h4>${esc(j.title)}${j.tier ? `<span class="tier tier-${esc(j.tier)}" title="Priority tier ${esc(j.tier)}">T${esc(j.tier)}</span>` : ""}</h4>
       <div class="meta"><span class="k-${esc(j.kind)}">${esc(KIND_TAG[j.kind] || "")}</span><span>${esc(AREA_LABEL[j.area] || "")}</span></div>
     </div>
     ${!mini && j.why ? `<p class="why">${j.custom ? esc(j.why) : j.why}</p>` : ""}
@@ -356,28 +371,61 @@ function card(j, mini){
 }
 
 /* pipeline */
-const board = document.getElementById("board"), passedBox = document.getElementById("passedBox"), passedGrid = document.getElementById("passedGrid");
+const board = document.getElementById("board");
 const byPriority = (a,b) => ((a.tier||9) - (b.tier||9));
+/* Applied: roles needing a follow-up first (most overdue on top), then the most recent applications */
+const tOf = j => track[idOf(j)] || {};
+const byApplied = (a,b) => {
+  const ta = tOf(a), tb = tOf(b), da = followUpDue(ta), db = followUpDue(tb);
+  if (da !== db) return db - da;
+  if (da) return daysSince(tb.followedUp || tb.appliedAt) - daysSince(ta.followedUp || ta.appliedAt);
+  return String(tb.appliedAt||"").localeCompare(String(ta.appliedAt||"")) || byPriority(a,b);
+};
 const EMPTY = {saved:"Pick Save on a role below.", applied:"Roles you've applied to land here.", interview:"Nothing yet. You've got this.", offer:"Fingers crossed."};
+function renderArchive(stage, label){
+  const list = trackedJobs().filter(j => stageOf(j)===stage).sort(byPriority);
+  document.getElementById(stage + "Box").hidden = !list.length;
+  document.getElementById(stage + "Sum").textContent = `${label} (${list.length})`;
+  document.getElementById(stage + "Grid").innerHTML = list.map(j => card(j, true)).join("");
+}
 function renderPipeline(){
   const tracked = trackedJobs();
-  const inStage = s => tracked.filter(j => stageOf(j)===s).sort(byPriority);
+  const inStage = s => tracked.filter(j => stageOf(j)===s).sort(s==="applied" ? byApplied : byPriority);
   board.innerHTML = COLUMNS.map(s => {
     const list = inStage(s);
     return `<div class="col" data-stage="${s}"><div class="col-head"><span class="lab">${STAGE_LABEL[s]}</span><span class="n">${list.length}</span></div>
       ${list.length ? list.map(j => card(j, true)).join("") : `<p class="col-empty">${EMPTY[s]}</p>`}</div>`;
   }).join("");
-  const passed = inStage("passed");
-  passedBox.hidden = !passed.length;
-  document.getElementById("passedSum").textContent = `Passed (${passed.length})`;
-  passedGrid.innerHTML = passed.map(j => card(j, true)).join("");
-  /* summary line */
-  const due = tracked.filter(j => { const t = track[idOf(j)]; return t.stage==="applied" && t.appliedAt && daysSince(t.followedUp || t.appliedAt) >= FOLLOW_UP_DAYS; }).length;
+  renderArchive("noresp", "No response");
+  renderArchive("passed", "Passed");
+  /* summary line (stays visible when the pipeline is folded) */
+  const due = tracked.filter(j => followUpDue(tOf(j))).length;
   const n = s => inStage(s).length;
-  const bits = [`<b>${n("applied") + n("interview") + n("offer")}</b> applied`, `<b>${n("interview")}</b> interviewing`];
+  const bits = [`<b>${n("saved")}</b> saved`, `<b>${n("applied") + n("interview") + n("offer") + n("noresp")}</b> applied`, `<b>${n("interview")}</b> interviewing`];
   if (n("offer")) bits.push(`<b>${n("offer")}</b> offer${n("offer")>1?"s":""}`);
   if (due) bits.push(`<b>${due}</b> follow-up${due>1?"s":""} due`);
+  if (n("noresp")) bits.push(`<b>${n("noresp")}</b> no response`);
   document.getElementById("pipeSum").innerHTML = tracked.length ? bits.join(" · ") : "Save a role below to start your pipeline.";
+}
+
+/* fold the whole pipeline down to its summary line */
+const pipeBody = document.getElementById("pipeBody"), pipeFold = document.getElementById("pipeFold");
+function applyFold(){
+  pipeBody.hidden = !state.pipeOpen;
+  pipeFold.textContent = state.pipeOpen ? "Hide ▴" : "Show ▾";
+  pipeFold.setAttribute("aria-expanded", String(state.pipeOpen));
+}
+pipeFold.addEventListener("click", () => { state.pipeOpen = !state.pipeOpen; save(); applyFold(); });
+
+/* applications with no update for 30 days move to "No response" */
+function sweepStale(){
+  const moved = [];
+  Object.entries(track).forEach(([id, t]) => {
+    if (t.stage === "applied" && lastTouch(t) && daysSince(lastTouch(t)) >= STALE_DAYS){
+      t.stage = "noresp"; t.stageAt = todayISO(); moved.push((t.snap || {}).co || "A role");
+    }
+  });
+  if (moved.length){ store.set("track", track); toast(`${moved.length} application${moved.length>1?"s":""} with no reply in ${STALE_DAYS} days moved to No response`); }
 }
 
 /* open roles (everything you haven't put in the pipeline yet) */
@@ -394,21 +442,25 @@ function renderFilters(){
 const statusRank = {open:0, soon:1, check:1, closed:2};
 function renderOpen(){
   const jobs = untracked(), needle = state.q.trim().toLowerCase();
-  document.getElementById("openSub").textContent = `${jobs.filter(j => j.status!=="closed").length} not in your pipeline yet`;
+  const fresh = jobs.filter(isNew).length;
+  document.getElementById("openSub").textContent = `${jobs.filter(j => j.status!=="closed").length} not in your pipeline yet` + (fresh ? ` · ${fresh} new` : "");
   const list = jobs
     .filter(j => state.kind==="all" || j.kind===state.kind)
     .filter(j => state.area==="all" || j.area===state.area)
     .filter(j => state.tier==="all" || String(j.tier)===state.tier)
     .filter(j => !state.hideClosed || j.status!=="closed")
+    .filter(j => !state.onlyNew || isNew(j))
     .filter(j => !needle || (j.co+" "+j.title+" "+(j.why||"")).toLowerCase().includes(needle))
-    .sort((a,b) => ((statusRank[a.status]??0) - (statusRank[b.status]??0)) || byPriority(a,b));
+    .sort((a,b) => ((statusRank[a.status]??0) - (statusRank[b.status]??0)) || (isNew(b) - isNew(a)) || byPriority(a,b));
   grid.innerHTML = list.length ? list.map(j => card(j, false)).join("") : `<p class="empty">Nothing matches. Try another filter.</p>`;
 }
 function renderAll(){ renderPipeline(); renderFilters(); renderOpen(); }
 
 kindEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; state.kind = b.dataset.v; save(); renderFilters(); renderOpen(); });
 areaEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; state.area = b.dataset.v; save(); renderFilters(); renderOpen(); });
-const tierSel = document.getElementById("tierSel"), q = document.getElementById("q"), hideClosed = document.getElementById("hideClosed");
+const tierSel = document.getElementById("tierSel"), q = document.getElementById("q"), hideClosed = document.getElementById("hideClosed"), onlyNew = document.getElementById("onlyNew");
+onlyNew.checked = state.onlyNew;
+onlyNew.addEventListener("change", () => { state.onlyNew = onlyNew.checked; save(); renderOpen(); });
 tierSel.value = state.tier; q.value = state.q; hideClosed.checked = state.hideClosed;
 tierSel.addEventListener("change", () => { state.tier = tierSel.value; save(); renderOpen(); });
 q.addEventListener("input", () => { state.q = q.value; save(); renderOpen(); });
@@ -432,7 +484,7 @@ function toast(msg, undo){
 function moveTo(id, stage){
   const job = allJobs().find(j => idOf(j)===id) || trackedJobs().find(j => idOf(j)===id);
   const before = track[id] ? JSON.parse(JSON.stringify(track[id])) : null;
-  const patch = {stage};
+  const patch = {stage, stageAt: stage ? todayISO() : undefined};
   if (stage && job) patch.snap = snapOf(job);
   if (SENT.includes(stage) && !(track[id]||{}).appliedAt) patch.appliedAt = todayISO();   /* first time it's marked applied (or later) */
   if (!stage) Object.assign(patch, {appliedAt: undefined, followedUp: undefined, snap: undefined});
@@ -487,6 +539,8 @@ form.addEventListener("submit", e => {
 /* backfill: roles marked applied before dates existed get today's date once */
 Object.values(track).forEach(t => { if (SENT.includes(t.stage) && !t.appliedAt) t.appliedAt = todayISO(); });
 store.set("track", track);
+sweepStale();
+applyFold();
 renderAll();
 </script>
 </body></html>
